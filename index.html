@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Reel Title Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎬 Instagram Reel Title Generator</h1>
+            <p>Generate controversial, hooky titles for your trail reels</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Video Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📹</div>
+                        <h3>Upload Your Video</h3>
+                        <p>Drag & drop your video here or click to browse</p>
+                        <input type="file" id="videoInput" accept="video/*" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('videoInput').click()">
+                            Choose Video
+                        </button>
+                    </div>
+                </div>
+                <div class="video-preview" id="videoPreview" style="display: none;">
+                    <video id="videoElement" controls></video>
+                    <button class="remove-video-btn" onclick="removeVideo()">Remove Video</button>
+                </div>
+            </section>
+
+            <!-- Brief Input Section -->
+            <section class="brief-section" id="briefSection" style="display: none;">
+                <h3>Describe Your Reel</h3>
+                <p>Tell us what your video is about to generate relevant titles</p>
+                <textarea 
+                    id="briefInput" 
+                    placeholder="Example: A thrilling mountain biking adventure through rocky terrain with amazing views..."
+                    rows="4"
+                ></textarea>
+                <button class="generate-btn" onclick="generateTitles()">
+                    🚀 Generate Titles
+                </button>
+            </section>
+
+            <!-- Title Generation Section -->
+            <section class="titles-section" id="titlesSection" style="display: none;">
+                <h3>Generated Title Variations</h3>
+                <div class="titles-grid" id="titlesGrid"></div>
+                <button class="regenerate-btn" onclick="generateTitles()">
+                    🔄 Generate New Titles
+                </button>
+            </section>
+
+            <!-- Video Variations Section -->
+            <section class="variations-section" id="variationsSection" style="display: none;">
+                <h3>Your Video Variations</h3>
+                <div class="variations-grid" id="variationsGrid"></div>
+                
+                <!-- Trending Hashtags Section -->
+                <div class="hashtags-section">
+                    <h4>🔥 Trending Hashtags for Your Reel</h4>
+                    <div class="hashtags-container" id="hashtagsContainer">
+                        <button class="generate-hashtags-btn" onclick="titleGenerator.generateHashtags()">
+                            🚀 Generate Trending Hashtags
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Generating your titles...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
